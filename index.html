@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plaza</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-bg="dots">
+
+    <!-- Стартовый экран -->
+    <div id="start-modal" class="modal-overlay">
+        <div class="modal-content start-screen">
+            <div class="modal-glow"></div>
+            <h1 class="glitch-text" data-text="PLAZA">PLAZA</h1>
+            <p class="subtitle">SECURE TERMINAL CONNECTION ESTABLISHED</p>
+            <button id="start-btn" class="neon-btn">INITIALIZE</button>
+        </div>
+    </div>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-bracket">[</span>PLAZA<span class="logo-bracket">]</span>
+            </div>
+            <div class="header-stats">
+                <div class="stat-box collection-stat">
+                    <span class="stat-label">ITEMS</span>
+                    <span id="collection-count" class="stat-value">0</span>
+                    <span class="stat-divider">/</span>
+                    <span class="stat-max">15</span>
+                </div>
+                <div class="stat-box currency-display">
+                    <span class="stat-label">BALANCE</span>
+                    <span id="lei-count" class="stat-value lei-color">0</span>
+                    <span class="stat-max">LEI</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главное меню (Tabs) -->
+    <nav class="tabs-container">
+        <button class="tab-btn active" data-tab="levels"><span class="tab-text">УРОВНИ</span></button>
+        <button class="tab-btn" data-tab="cards"><span class="tab-text">КАРТОЧКИ</span></button>
+        <button class="tab-btn" data-tab="shop"><span class="tab-text">МАГАЗИН</span></button>
+        <button class="tab-btn" data-tab="collection"><span class="tab-text">КОЛЛЕКЦИЯ</span></button>
+        <button class="tab-btn" data-tab="settings"><span class="tab-text">СИСТЕМА</span></button>
+    </nav>
+
+    <main class="main-content">
+        <!-- Вкладка "Уровни" -->
+        <section id="tab-levels" class="tab-panel active">
+            <div class="level-panel" id="level-panel">
+                <div class="panel-header">
+                    <div class="ph-left">
+                        <span class="ph-tag">ACTIVE TASK</span>
+                        <h2>ВЫПОЛНИТЕ ЗАДАНИЕ</h2>
+                    </div>
+                    <div class="ph-right">
+                        <span class="ph-label">LVL</span>
+                        <span id="current-level-num" class="ph-value">1</span>
+                        <span class="stat-divider" style="margin: 0 5px;">|</span>
+                        <span id="network-layer-display" class="ph-value layer-surface">SURFACE WEB</span>
+                    </div>
+                </div>
+                <div class="task-box">
+                    <div class="api-status" id="api-status">
+                        <div class="loading-spinner"><span></span><span></span><span></span></div>
+                        <span>ПОДКЛЮЧЕНИЕ К СЕРВЕРУ ЗАДАНИЙ...</span>
+                    </div>
+                    <p id="main-task-description" class="main-task-text hidden"></p>
+                    <div class="input-group hidden" id="input-group">
+                        <input type="text" id="main-task-input" class="cyber-input" placeholder="ВВОД ОТВЕТА..." autocomplete="off">
+                        <button id="main-task-submit" class="neon-btn small">ОТПРАВИТЬ</button>
+                    </div>
+                    <p id="main-task-error" class="error-text hidden">ОШИБКА ДОСТУПА: НЕВЕРНЫЙ ОТВЕТ</p>
+                    <p id="main-task-success" class="success-text hidden">ДОСТУП ПОЛУЧЕН</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Вкладка "Карточки" -->
+        <section id="tab-cards" class="tab-panel">
+            <div class="cards-header">
+                <p class="cards-info">ВЫБЕРИ ОДНУ КАРТОЧКУ ИЗ ЧЕТЫРЕХ, ЧТОБЫ ЗАБРАТЬ НАГРАДУ</p>
+            </div>
+            <div id="cards-lock-notice" class="empty-text" style="display: none;">ВЫПОЛНИТЕ УРОВЕНЬ, ЧТОБЫ ПОЛУЧИТЬ ДОСТУП К ВЫБОРУ КАРТОЧКИ</div>
+            <div class="lootbox-container" id="lootbox-container"></div>
+            <button id="reset-cards-btn" class="neon-btn small center-btn" style="display: none;">КУПИТЬ ВЫБОР (50 LEI)</button>
+        </section>
+
+        <!-- Вкладка "Магазин" -->
+        <section id="tab-shop" class="tab-panel">
+            <div class="shop-grid" id="shop-grid"></div>
+        </section>
+
+        <!-- Вкладка "Коллекция" -->
+        <section id="tab-collection" class="tab-panel">
+            <div class="collection-grid" id="collection-grid"></div>
+            <p id="collection-empty" class="empty-text" style="display: none;">КОЛЛЕКЦИЯ ПУСТА. ОТКРЫВАЙТЕ КАРТОЧКИ.</p>
+        </section>
+
+        <!-- Вкладка "Настройки" -->
+        <section id="tab-settings" class="tab-panel">
+            <div class="settings-container">
+                
+                <!-- НОВОЕ: МАГАЗИН СКИНОВ -->
+                <div class="settings-box">
+                    <div class="panel-header"><h2>ПРОТОКОЛЫ ОФОРМЛЕНИЯ</h2></div>
+                    <div class="skins-grid" id="skins-grid">
+                        <!-- Скины рендерятся из JS -->
+                    </div>
+                </div>
+
+                <div class="settings-box">
+                    <div class="panel-header"><h2>ИНТЕРФЕЙС</h2></div>
+                    <div class="setting-item">
+                        <span>Оформление фона</span>
+                        <select id="bg-select" class="cyber-select">
+                            <option value="dots">Голографические точки</option>
+                            <option value="grid">Матрица</option>
+                            <option value="circuit">Микросхемы</option>
+                            <option value="none">Чистый космос</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="settings-box danger-zone-box">
+                    <div class="panel-header red-header"><h2>ОПАСНАЯ ЗОНА</h2></div>
+                    <div class="setting-item">
+                        <span>Полный сброс профиля</span>
+                        <button id="reset-progress-btn" class="neon-btn small red">TERMINATE</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="effects-layer" class="effects-layer"></div>
+    <div id="notif-container" class="notif-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
